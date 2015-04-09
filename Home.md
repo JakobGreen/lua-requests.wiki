@@ -11,8 +11,9 @@ Requests is all about making HTTP easy.
 + [Sending Data](#sending-data)
 + [Custom headers](#custom-headers)
 + [Basic Authentication](#basic-authentication)
-+ [Digest Authentication](#digeset-authentication)
++ [Digest Authentication](#digest-authentication)
 + [JSON Response](#json-response)
++ [XML Response](#xml-response)
 
 ##API
 
