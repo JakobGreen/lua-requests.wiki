@@ -10,10 +10,14 @@ Requests is all about making HTTP easy.
 + [URL parameters](#url-parameters)
 + [Sending Data](#sending-data)
 + [Custom headers](#custom-headers)
++ [Timeout](#timeout)
 + [Basic Authentication](#basic-authentication)
 + [Digest Authentication](#digest-authentication)
++ [Cookies](#cookies)
 + [JSON Response](#json-response)
 + [XML Response](#xml-response)
++ [Proxy](#proxy)
++ [Redirects](#redirects)
 
 ##API
 
@@ -102,6 +106,14 @@ Custom headers can be added to any request method. Just pass a table into the he
 	> headers = { Content-Type = 'application/json' }
 	> response = requests.get('http://httpbin.org/headers', { headers = headers})
 
+###Timeout
+
+Timeout in seconds can be passed as a parameter. If the host has not responded in timeout seconds then through an error.
+
+	> url = 'http://httpbin.org/delay/2'
+	> response = requests.get(url, {timeout = 1})
+	requests.lua:261: error in GET request: timeout
+
 ###Basic Authentication
 
 Basic authentication can be added to any request.
@@ -124,9 +136,16 @@ To continue using the same digest authentication just pass `response.auth` into 
 
 	> response = requests.get('http://httpbin.org/digest-auth/auth/user/passwd', {auth = response.auth} )
 	> print(response.status_code)
-	200 
+	200
 
 By reusing the `response.auth` you can save time by not needing to reauthenticate again.
+`response.cookies` contains cookies that the server requested to be set for authentication.
+
+###Cookies
+
+Cookies can be added to any request by setting the `cookies` field.
+
+	> response = requests.get('http://httpbin.org/get', {cookies = 'cookie!'})
 
 ###JSON Response
 
@@ -150,4 +169,16 @@ XML encoding and decoding is done with `xml` which is based on RapidXML.
 
 The returned xml table can be tricky to parse. 
 I recommend using `inspect` to help the first time to help see the table structure.
+
+###Proxy
+
+A proxy server can be added as an argument to a request.
+
+	> response = requests.get('http://httpbin.org/get', {proxy = '8.8.8.8:9001'})
+
+###Redirects
+
+301 and 302 redirects are enabled by default for most requests. To disable redirects set `allow_redirects = false`.
+
+	> response = requests.get('http://httpbin.org/redirect-to?url=google.com', {allow_redirects = false})
 
