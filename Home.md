@@ -36,7 +36,16 @@ Other methods like POST, HEAD, OPTIONS, TRACE, PATCH, PUT, and DELETE are just a
     > response = requests.put('http://httpbin.org/put')
     etc...
 
-The second argument of a request is a table that can be used to make more advanced requests. 
+The second argument of a request is a table that can be used to make more advanced requests.
+Any request can be made with either a second argument or as a table.
+
+    > response = requests.post{url = 'http://httpbin.org/post', data = 'random data'}
+
+or
+
+    > response = requests.post('http://httpbin.org/post', {data = 'random data'})
+
+NOTE: This documentation mostly uses two parameters instead of just one table because the single table feature was added later.
 
 ###Basic Response
 
