@@ -47,6 +47,10 @@ or
 
 NOTE: This documentation mostly uses two parameters instead of just one table because the single table feature was added later.
 
+There is also a general request call. The first parameter is the method.
+
+    > response = requests.request("GET", 'http://httpbin.org/get')
+
 ###Basic Response
 
 The http response contains all of the response data in different fields.
